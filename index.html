@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun ToDo - Your Personal Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Fun ToDo</h1>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="🔍 Search tasks..." />
+            </div>
+            <button class="settings-btn" id="settingsBtn" title="Settings">
+                <i class="fas fa-cog"></i>
+            </button>
+        </header>
+
+        <nav class="tab-nav">
+            <button class="tab-btn active" id="activeTab">Active Tasks</button>
+            <button class="tab-btn" id="archivedTab">Archived Tasks</button>
+        </nav>
+
+        <main>
+            <!-- Add Todo Section -->
+            <section class="add-todo-section">
+                <button class="btn btn-primary" id="addTodoBtn">
+                    <i class="fas fa-plus"></i> Add Todo
+                </button>
+            </section>
+
+            <!-- Active Todos Section -->
+            <section id="activeTodosSection" class="todos-section">
+                <div class="section-header">
+                    <h2>Active Tasks</h2>
+                    <span class="todo-count" id="activeTodoCount">0 tasks</span>
+                </div>
+                <div class="todos-list" id="activeTodosList">
+                    <!-- Active todos will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <!-- Archived Todos Section -->
+            <section id="archivedTodosSection" class="todos-section hidden">
+                <div class="section-header">
+                    <h2>Archived Tasks</h2>
+                    <div class="section-actions">
+                        <span class="todo-count" id="archivedTodoCount">0 tasks</span>
+                        <button class="btn btn-secondary" id="clearArchivedBtn">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+                <div class="todos-list" id="archivedTodosList">
+                    <!-- Archived todos will be dynamically inserted here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Add/Edit Todo Modal -->
+        <div class="modal-overlay" id="todoModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Add New Todo</h3>
+                    <button class="close-btn" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="todoForm">
+                    <div class="form-group">
+                        <label for="todoTitle">Title *</label>
+                        <input type="text" id="todoTitle" required placeholder="Enter task title..." />
+                        <div class="error-message" id="titleError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="todoDescription">Description (Optional)</label>
+                        <textarea id="todoDescription" placeholder="Add a description..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="todoDueDate">Due Date & Time *</label>
+                        <input type="datetime-local" id="todoDueDate" required />
+                        <div class="error-message" id="dueDateError"></div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="saveBtn">Save Todo</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Notification Permission Banner -->
+        <div class="notification-banner hidden" id="notificationBanner">
+            <div class="banner-content">
+                <i class="fas fa-bell"></i>
+                <span>Enable notifications to get reminders for your todos!</span>
+                <button class="btn btn-small" id="enableNotifications">Enable</button>
+                <button class="close-banner" id="closeBanner">×</button>
+            </div>
+        </div>
+
+        <!-- Billu the Cat Judge -->
+        <div class="billu-container" id="billuContainer">
+            <div class="speech-bubble hidden" id="speechBubble">
+                <div class="speech-text" id="speechText"></div>
+                <div class="speech-arrow"></div>
+            </div>
+            <div class="billu-cat" id="billuCat">
+                <div class="cat-body">
+                    <div class="cat-ears">
+                        <div class="ear left"></div>
+                        <div class="ear right"></div>
+                    </div>
+                    <div class="cat-face">
+                        <div class="cat-eyes">
+                            <div class="eye left"></div>
+                            <div class="eye right"></div>
+                        </div>
+                        <div class="cat-nose"></div>
+                        <div class="cat-mouth"></div>
+                        <div class="cat-whiskers">
+                            <div class="whisker w1"></div>
+                            <div class="whisker w2"></div>
+                            <div class="whisker w3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Azure OpenAI Settings Modal -->
+        <div class="modal-overlay" id="settingsModal">
+            <div class="modal settings-modal">
+                <div class="modal-header">
+                    <h3>Azure OpenAI Configuration</h3>
+                    <button class="close-btn" id="closeSettingsModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="settingsForm">
+                    <div class="form-group">
+                        <label for="azureEndpoint">Azure OpenAI Endpoint:</label>
+                        <input type="url" id="azureEndpoint" placeholder="https://your-resource.openai.azure.com" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="apiKey">API Key:</label>
+                        <input type="password" id="apiKey" placeholder="Your API key..." />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="deploymentName">Deployment Name:</label>
+                        <input type="text" id="deploymentName" placeholder="gpt-4o" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="apiVersion">API Version:</label>
+                        <input type="text" id="apiVersion" value="2024-12-01-preview" />
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelSettingsBtn">Cancel</button>
+                        <button type="button" class="btn btn-primary" id="testConnectionBtn">Test Connection</button>
+                        <button type="submit" class="btn btn-primary">Save Configuration</button>
+                    </div>
+                </form>
+                <div class="connection-status" id="connectionStatus"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
